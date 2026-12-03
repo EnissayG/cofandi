@@ -259,6 +259,12 @@ export const fr = {
         hours: 'Lun-Ven: 7h - 22h | Sam-Dim: 9h - 20h',
         floor: "À proximité de l'entrée principale",
       },
+      {
+        name: 'Hôpital Maisonneuve',
+        address: "5415 Boulevard de l'Assomption, Montréal",
+        hours: "Selon les heures de l'hôpital",
+        floor: 'Hall principal',
+      },
     ],
   },
   machinesPage: {
@@ -659,6 +665,12 @@ export const en: Messages = {
         address: '1400 Boulevard de Maisonneuve O',
         hours: 'Mon-Fri: 7 a.m. - 10 p.m. | Sat-Sun: 9 a.m. - 8 p.m.',
         floor: 'Near the main entrance',
+      },
+      {
+        name: 'Hôpital Maisonneuve',
+        address: "5415 Boulevard de l'Assomption, Montréal",
+        hours: 'According to hospital hours',
+        floor: 'Main hall',
       },
     ],
   },

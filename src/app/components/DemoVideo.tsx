@@ -13,10 +13,17 @@ export function DemoVideo({ title }: { title: string }) {
         <div className="relative aspect-[9/16] overflow-hidden rounded-[26px] bg-[#162456]">
           {playing ? (
             <video
+              ref={(node) => {
+                if (!node) return;
+                node.defaultMuted = true;
+                node.muted = true;
+              }}
               className="absolute inset-0 h-full w-full bg-black object-cover"
               src={videoSrc}
               controls
               autoPlay
+              muted
+              defaultMuted
               playsInline
               preload="auto"
               title={title}

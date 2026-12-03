@@ -13,6 +13,7 @@ const locationNames = [
   'Henry F. Hall Building',
   'John Molson Building',
   'Hall West Building',
+  'Hôpital Maisonneuve',
 ];
 
 export function Locations() {
