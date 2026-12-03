@@ -9,21 +9,39 @@
     <meta name="googlebot" content="index, follow" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
+    </noscript>
+    <link rel="preload" as="image" href="/hero-cup1.webp" type="image/webp" fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cofandi" />
     <meta property="og:title" content="Cofandi : café premium en libre-service" />
     <meta property="og:description" content="Machines à café premium en libre-service, Montréal, Québec. Qualité barista, sans contact, disponible sur le campus Concordia." />
-    <meta property="og:image" content="/logo.png" />
-    <meta property="og:image:alt" content="Logo Cofandi" />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:alt" content="Cofandi Service" />
     <meta property="og:locale" content="fr_CA" />
     <meta property="og:locale:alternate" content="en_CA" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cofandi : café premium en libre-service" />
     <meta name="twitter:description" content="Machines à café premium en libre-service, Montréal, Québec. Qualité barista, sans contact." />
-    <meta name="twitter:image" content="/logo.png" />
-    <meta name="twitter:image:alt" content="Logo Cofandi" />
+    <meta name="twitter:image" content="/og.png" />
+    <meta name="twitter:image:alt" content="Cofandi Service" />
   </head>
   <body>
+    <script>document.documentElement.classList.add('js')</script>
     <div id="root"></div>
     <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" netlify hidden>
       <input type="text" name="name" />

@@ -23,3 +23,521 @@
      border-top-right-radius: 2rem;
    }
  }
+
+.hero-accent {
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  margin-top: 1rem;
+  border-radius: 999px;
+  background: var(--accent-warm);
+}
+
+.hero-stage {
+  background:
+    radial-gradient(920px 460px at 78% 40%, rgba(42, 59, 143, 0.09), transparent 68%),
+    radial-gradient(640px 360px at 8% 88%, rgba(42, 59, 143, 0.05), transparent 70%),
+    #ffffff;
+}
+
+.hex-overlay,
+.hex-overlay-light {
+  background-repeat: repeat;
+  background-size: 72px 124px;
+}
+
+.hex-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='124' viewBox='0 0 72 124'%3E%3Cpath d='M36 2l32 18v36L36 74 4 56V20zM36 52l32 18v36L36 124 4 106V70z' fill='none' stroke='%232A3B8F' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+.hex-overlay-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='124' viewBox='0 0 72 124'%3E%3Cpath d='M36 2l32 18v36L36 74 4 56V20zM36 52l32 18v36L36 124 4 106V70z' fill='none' stroke='%23ffffff' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+.brand-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 280px at 50% -10%, rgba(255, 255, 255, 0.18), transparent 60%),
+    linear-gradient(165deg, #3246a3 0%, #2a3b8f 48%, #1d2b6b 100%);
+}
+
+.brand-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='124' viewBox='0 0 72 124'%3E%3Cpath d='M36 2l32 18v36L36 74 4 56V20zM36 52l32 18v36L36 124 4 106V70z' fill='none' stroke='%23ffffff' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 72px 124px;
+}
+
+.brand-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.soft-card {
+  background: #fff;
+  border: 1px solid rgba(42, 59, 143, 0.08);
+  border-radius: 1.75rem;
+  box-shadow: 0 1px 0 rgba(42, 59, 143, 0.03);
+  transition:
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .soft-card:hover {
+    border-color: rgba(42, 59, 143, 0.18);
+    box-shadow: 0 22px 50px -28px rgba(42, 59, 143, 0.55);
+  }
+}
+
+#pourquoi,
+#comment,
+#machines,
+#emplacements,
+#contact {
+  scroll-margin-top: 7.25rem;
+}
+
+/*
+ * Motion language
+ * - Only cut-out products (hero cup, machine) float: .product. One arrival
+ *   (fade + 20px rise, 0.8s, once), one float (8px, 5s ease-in-out), one
+ *   navy-tinted floor shadow that shrinks and fades as the object rises.
+ * - Photographs (.photo-item) only fade + rise 12px once, staggered 80ms.
+ *   They never float, tilt or move on hover.
+ * - Section headings use the quiet .reveal fade. Nothing else animates.
+ * - prefers-reduced-motion turns all of it off.
+ */
+@keyframes product-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes product-shadow {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  50% {
+    scale: 0.86;
+    opacity: 0.7;
+  }
+}
+
+.product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.product-float {
+  position: relative;
+  z-index: 1;
+}
+
+.product-shadow {
+  display: block;
+  width: 70%;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(42, 59, 143, 0.3), rgba(42, 59, 143, 0.1) 60%, transparent);
+}
+
+.product.will-settle:not(.is-settled) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.product.will-settle.is-settled {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product.is-settled .product-float {
+    animation: product-float 5s ease-in-out 0.8s infinite;
+  }
+
+  .product.is-settled .product-shadow {
+    animation: product-shadow 5s ease-in-out 0.8s infinite;
+  }
+}
+
+.photo-group.will-settle:not(.is-settled) .photo-item {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.photo-group.will-settle.is-settled .photo-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.cup-swap {
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product--cup .product-float {
+  width: 190px;
+  height: 266px;
+}
+
+.product--cup img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+}
+
+.product--cup .product-shadow {
+  width: 64%;
+  height: 22px;
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .product--cup .product-float {
+    width: 336px;
+    height: 470px;
+  }
+
+  .product--cup .product-shadow {
+    height: 30px;
+    margin-top: 16px;
+  }
+}
+
+.product--machine {
+  --machine-h: 360px;
+}
+
+.product-machine-img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: var(--machine-h);
+}
+
+.product--machine .product-shadow {
+  width: 80%;
+  height: calc(var(--machine-h) * 0.05);
+  margin-top: calc(var(--machine-h) * -0.02);
+}
+
+@media (min-width: 640px) {
+  .product--machine {
+    --machine-h: 460px;
+  }
+}
+
+@media (min-width: 900px) {
+  .product--machine {
+    --machine-h: 560px;
+  }
+}
+
+.machine-showcase {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  padding: 3.5rem 1.25rem 4rem;
+}
+
+.machine-showcase-grid {
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.machine-copy {
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 900px) {
+  .machine-showcase {
+    padding: 5rem 2.5rem 5.5rem;
+  }
+
+  .machine-showcase-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 3rem 4.5rem;
+  }
+}
+
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 0.75rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-strip figure {
+  margin: 0;
+}
+
+.photo-strip img,
+.machines-tech img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  background: #f3f4f6;
+}
+
+.photo-strip img {
+  aspect-ratio: 4 / 5;
+}
+
+.photo-strip figcaption {
+  margin-top: 0.7rem;
+  padding-inline: 0.15rem;
+  color: #374151;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+@media (min-width: 640px) {
+  .photo-strip {
+    gap: 1.5rem;
+  }
+
+  .photo-strip figcaption {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .photo-strip {
+    gap: 2rem;
+  }
+
+  .photo-strip img,
+  .machines-tech img {
+    border-radius: 1.75rem;
+  }
+}
+
+.machine-showcase-strip {
+  margin-top: 3.5rem;
+}
+
+/* /machines: the machine stands in the navy hero, its base crossing the wave onto white. */
+.machines-hero {
+  z-index: 2;
+  overflow: visible;
+}
+
+.machines-hero-grid {
+  z-index: 2;
+  display: grid;
+  gap: 2.25rem;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.machines-hero .section-wave {
+  position: absolute;
+  inset: auto 0 -1px;
+  z-index: 1;
+  margin: 0;
+}
+
+.machines-hero .product--hero {
+  --machine-h: 340px;
+  margin-bottom: -64px;
+}
+
+.machines-tech {
+  background: #fff;
+  padding-top: 6.5rem;
+  padding-bottom: 5rem;
+}
+
+.machines-tech-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.machines-tech-side {
+  display: contents;
+}
+
+.machines-tech-copy {
+  order: 0;
+}
+
+.machines-tech-main {
+  order: 1;
+  margin: 0;
+}
+
+.machines-tech-main img {
+  aspect-ratio: 4 / 5;
+}
+
+.machines-tech-detail {
+  order: 2;
+  width: 62%;
+  margin: 0 0 0 auto;
+}
+
+.machines-tech-detail img {
+  aspect-ratio: 1;
+  object-position: center 35%;
+}
+
+@media (min-width: 640px) {
+  .machines-hero .product--hero {
+    --machine-h: 460px;
+    margin-bottom: -84px;
+  }
+}
+
+@media (min-width: 900px) {
+  .machines-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .machines-hero-copy {
+    padding-bottom: 4rem;
+  }
+
+  .machines-hero .product--hero {
+    --machine-h: 600px;
+    margin-bottom: -112px;
+  }
+
+  .machines-tech {
+    padding: 9.5rem 2.5rem 6.5rem;
+  }
+
+  .machines-tech-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4.5rem;
+    align-items: stretch;
+  }
+
+  .machines-tech-main {
+    order: 0;
+  }
+
+  .machines-tech-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .machines-tech-copy {
+    padding-top: 2.5rem;
+  }
+
+  .machines-tech-detail {
+    width: 60%;
+  }
+}
+
+/* --focus (0–1) is written per frame from scroll position in AboutPage. */
+.story-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.7rem;
+}
+
+.story-line {
+  --focus: 0;
+  margin: 0;
+  color: #4b5563;
+  font-family: Poppins, sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+@media (min-width: 768px) {
+  .story-line {
+    font-size: 1.125rem;
+  }
+}
+
+/* Quiet reading cue: active paragraph eases toward navy; neighbors stay readable gray. */
+@media (prefers-reduced-motion: no-preference) {
+  .story-line {
+    color: color-mix(in srgb, #2a3b8f calc(var(--focus) * 100%), #4b5563);
+  }
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.js .reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reveal.reveal-in,
+  .product,
+  .product.will-settle:not(.is-settled),
+  .product.is-settled,
+  .product-float,
+  .product-shadow,
+  .photo-item,
+  .photo-group.will-settle:not(.is-settled) .photo-item {
+    opacity: 1;
+    transform: none;
+    translate: none;
+    scale: none;
+    animation: none;
+    transition: none;
+  }
+
+  .cup-swap {
+    transition: none;
+  }
+}
+

@@ -18,11 +18,12 @@ export function Footer() {
   const serviceKeys = ['footer.s1', 'footer.s2', 'footer.s3', 'footer.s4'] as const;
 
   return (
-    <footer className="bg-primary text-white py-16 px-6 lg:px-12">
-      <div className="max-w-[1440px] mx-auto">
+    <footer className="relative overflow-hidden bg-primary py-16 px-6 text-white lg:px-12">
+      <div className="hex-overlay-light pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden="true" />
+      <div className="relative mx-auto max-w-[1440px]">
         <div className="grid md:grid-cols-4 gap-12 md:gap-8 mb-12">
           <div className="md:col-span-1 space-y-6">
-            <img src={logo} alt="Cofandi" className="h-10 w-auto" />
+            <img src={logo} alt="Cofandi Service" className="h-16 w-auto" width={588} height={207} decoding="async" />
             <p className="text-white/80 font-light leading-relaxed">{t('footer.tagline')}</p>
             <div className="flex gap-3">
               <a
@@ -35,7 +36,7 @@ export function Footer() {
                 <Instagram size={18} />
               </a>
               <a
-                href="https://fr.linkedin.com/posts/yann-kedja-91506227a_les-machines-distributrices-cofandi-pour-activity-7388455950883536896-FtlY"
+                href="https://www.linkedin.com/in/cofandi-service-023a133b4/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-primary transition-all duration-300"

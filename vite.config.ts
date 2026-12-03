@@ -14,8 +14,8 @@ function cofandiSeoPlugin(): Plugin {
       const site = (process.env.VITE_SITE_URL || '').trim().replace(/\/$/, '')
       if (!site) return html
       const home = `${site}/`
-      const ogImage = `${site}/logo.png`
-      let next = html.replaceAll('content="/logo.png"', `content="${ogImage}"`)
+      const ogImage = `${site}/og.png`
+      let next = html.replaceAll('content="/og.png"', `content="${ogImage}"`)
       const org = {
         '@context': 'https://schema.org',
         '@type': 'Organization',

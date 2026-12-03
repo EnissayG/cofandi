@@ -1,10 +1,6 @@
 import { createBrowserRouter, Link, Navigate } from 'react-router';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { MachinesPage } from './pages/MachinesPage';
-import { LocationsPage } from './pages/LocationsPage';
-import { ContactPage } from './pages/ContactPage';
 import { useI18n } from '../i18n/I18nProvider';
 
 const base = import.meta.env.BASE_URL;
@@ -44,10 +40,10 @@ export const router = createBrowserRouter(
       children: [
         { index: true, Component: HomePage },
         { path: '', element: <Navigate to="/" replace /> },
-        { path: 'a-propos', Component: AboutPage },
-        { path: 'machines', Component: MachinesPage },
-        { path: 'emplacements', Component: LocationsPage },
-        { path: 'contact', Component: ContactPage },
+        { path: 'a-propos', lazy: () => import('./pages/AboutPage').then((m) => ({ Component: m.AboutPage })) },
+        { path: 'machines', lazy: () => import('./pages/MachinesPage').then((m) => ({ Component: m.MachinesPage })) },
+        { path: 'emplacements', lazy: () => import('./pages/LocationsPage').then((m) => ({ Component: m.LocationsPage })) },
+        { path: 'contact', lazy: () => import('./pages/ContactPage').then((m) => ({ Component: m.ContactPage })) },
         { path: '*', Component: NotFoundPage },
       ],
     },

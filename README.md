@@ -58,10 +58,9 @@ Les images et la police sont servis depuis le dossier **`public/`**. Fichiers at
 | Fichier | Usage |
 |---------|--------|
 | `logo.png` | Logo (header + footer) |
-| `hero-cup1.png`, `hero-cup2.png` | Images du hero (accueil) |
-| `machine-full.png` | Photo machine (vue complète) |
-| `machine-interface.png` | Détail interface |
-| `machine-closeup.png` | Gros plan café |
+| `hero-cup1.webp`, `hero-cup2.webp` | Gobelets détourés du hero (accueil) |
+| `machine-stand.webp` | Machine détourée (accueil + hero /machines) |
+| `machine-touch.webp`, `machine-pay.webp`, `machine-space.webp` | Photos réelles (bande accueil, bloc technologie /machines) |
 | `Copperplate Gothic Bold Regular.ttf` | Police de marque (optionnel) |
 
 Couleur principale : `#2A3B8F` (définie dans `src/styles/theme.css`).

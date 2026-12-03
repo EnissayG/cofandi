@@ -31,11 +31,12 @@ export function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-primary shadow-lg">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-5">
+    <nav className="fixed top-0 left-0 right-0 z-50 overflow-hidden bg-primary shadow-lg">
+      <div className="hex-overlay-light pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true" />
+      <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-12 py-5">
         <div className="flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center shrink-0">
-            <img src={logo} alt="Cofandi" className="h-10 md:h-12 w-auto" fetchPriority="high" />
+            <img src={logo} alt="Cofandi Service" className="h-12 w-auto md:h-14" width={588} height={207} decoding="async" />
           </Link>
 
           <div className="hidden md:flex items-center gap-6 lg:gap-8">

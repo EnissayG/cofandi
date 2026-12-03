@@ -1,6 +1,7 @@
 import { MapPin } from 'lucide-react';
 import { Link } from 'react-router';
 import { useI18n } from '../../i18n/I18nProvider';
+import { Reveal } from './Reveal';
 
 const locationNames = [
   'J. Renaud Science Complex',
@@ -18,26 +19,26 @@ export function Locations() {
   const { t } = useI18n();
 
   return (
-    <section id="emplacements" className="py-24 md:py-32 px-6 lg:px-12 bg-gray-50">
-      <div className="max-w-[1440px] mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+    <section id="emplacements" className="bg-mist px-6 py-24 md:py-32 lg:px-12">
+      <div className="mx-auto max-w-[1440px]">
+        <Reveal className="mx-auto mb-16 max-w-3xl text-center md:mb-20">
           <div className="inline-flex items-center gap-2 bg-primary/10 rounded-full px-6 py-3 mb-6">
             <MapPin size={20} className="text-primary" />
             <span className="text-primary font-normal">{t('locations.badge')}</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-primary mb-6 leading-tight">
+          <h2 className="text-balance text-3xl md:text-4xl lg:text-5xl font-semibold text-primary mb-6 leading-tight">
             {t('locations.title')}
           </h2>
           <p className="text-lg md:text-xl text-gray-600 font-light leading-relaxed">
             {t('locations.subtitle')}
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {locationNames.map((location, index) => (
+          {locationNames.map((location) => (
             <div
-              key={index}
-              className="group bg-white border border-gray-200 rounded-[24px] p-6 hover:shadow-lg hover:border-primary/30 transition-all duration-300"
+              key={location}
+              className="soft-card group h-full p-6"
             >
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">

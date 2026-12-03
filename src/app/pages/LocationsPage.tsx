@@ -22,8 +22,8 @@ export function LocationsPage() {
   };
 
   return (
-    <div className="pt-32 pb-20">
-      <section className="py-20 px-6 lg:px-12 bg-gradient-to-br from-primary to-primary/90">
+    <>
+      <section className="brand-hero px-6 pt-32 pb-16 md:pt-36 md:pb-20 lg:px-12">
         <div className="max-w-[1200px] mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-6 py-3 mb-6">
             <MapPin size={20} className="text-white" />
@@ -65,7 +65,7 @@ export function LocationsPage() {
               </p>
             </div>
             <div className="space-y-2">
-              <p className="text-5xl md:text-6xl font-semibold text-primary">5000+</p>
+              <p className="text-5xl md:text-6xl font-semibold text-primary">8000+</p>
               <p
                 className="text-xl text-gray-600"
                 style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 400 }}
@@ -222,6 +222,6 @@ export function LocationsPage() {
           </Link>
         </div>
       </section>
-    </div>
+    </>
   );
 }

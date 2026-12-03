@@ -64,7 +64,7 @@ export function ContactForm() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           <div className="space-y-8">
             <div className="space-y-6">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-primary leading-tight">
+              <h2 className="text-balance text-3xl md:text-4xl lg:text-5xl font-semibold text-primary leading-tight">
                 {t('contactForm.heading')}
               </h2>
               <p className="text-lg md:text-xl text-gray-600 font-light leading-relaxed">{t('contactForm.intro')}</p>

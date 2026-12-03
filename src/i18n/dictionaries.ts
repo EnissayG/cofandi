@@ -81,6 +81,9 @@ export const fr = {
     alt1: 'Machine Cofandi - vue complète',
     alt2: "Détail de l'interface Cofandi",
     alt3: 'Café premium Cofandi',
+    photo1: "Un étudiant choisit sa boisson sur l'écran tactile Cofandi",
+    photo2: 'Paiement par carte sans contact sur le terminal Cofandi',
+    photo3: 'Machine Cofandi installée dans un hall',
   },
   locations: {
     badge: 'Présent sur le campus',
@@ -481,6 +484,9 @@ export const en: Messages = {
     alt1: 'Cofandi machine, full view',
     alt2: 'Cofandi interface detail',
     alt3: 'Premium Cofandi coffee',
+    photo1: 'A student picks a drink on the Cofandi touchscreen',
+    photo2: 'Contactless card payment on the Cofandi terminal',
+    photo3: 'Cofandi machine installed in a hallway',
   },
   locations: {
     badge: 'On campus',

@@ -54,7 +54,7 @@ export function usePageSeo() {
       const canonical = path === '/' ? `${siteRoot}/` : `${siteRoot}${path}`;
       setCanonical(canonical);
       setMeta('property', 'og:url', canonical);
-      const img = `${siteRoot}/logo.png`;
+      const img = `${siteRoot}/og.png`;
       setMeta('property', 'og:image', img);
       setMeta('name', 'twitter:image', img);
     }

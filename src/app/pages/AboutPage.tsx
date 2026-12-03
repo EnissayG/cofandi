@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Users } from 'lucide-react';
 import { SectionWave } from '../components/SectionWave';
 import { useI18n } from '../../i18n/I18nProvider';
@@ -11,10 +12,50 @@ export function AboutPage() {
     { title: t('about.v2t'), description: t('about.v2d') },
     { title: t('about.v3t'), description: t('about.v3d') },
   ];
+  const lineRefs = useRef<Array<HTMLParagraphElement | null>>([]);
+
+  useEffect(() => {
+    const nodes = lineRefs.current.filter((node): node is HTMLParagraphElement => node != null);
+    if (!nodes.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const viewport = window.innerHeight;
+      const readingLine = viewport * 0.45;
+      const reach = Math.max(viewport * 0.28, 180);
+
+      for (const node of nodes) {
+        const rect = node.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        const distance = Math.abs(center - readingLine);
+        // 1 when centered on the reading line, 0 when outside the reach band.
+        const focus = Math.min(1, Math.max(0, 1 - distance / reach));
+        const eased = focus * focus * (3 - 2 * focus);
+        node.style.setProperty('--focus', eased.toFixed(4));
+      }
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      for (const node of nodes) node.style.removeProperty('--focus');
+    };
+  }, [about.storyParagraphs]);
 
   return (
-    <div className="pt-32 pb-20">
-      <section className="py-20 px-6 lg:px-12 bg-gradient-to-br from-primary to-primary/90">
+    <>
+      <section className="brand-hero px-6 pt-32 pb-16 md:pt-36 md:pb-20 lg:px-12">
         <div className="max-w-[1200px] mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-6 py-3 mb-6">
             <Users size={20} className="text-white" />
@@ -43,23 +84,27 @@ export function AboutPage() {
 
       <SectionWave className="text-white" />
 
-      <section className="py-24 px-6 lg:px-12 bg-white">
-        <div className="max-w-[720px] mx-auto space-y-8">
+      <section className="bg-white px-6 py-16 md:py-20 lg:px-12">
+        <div className="mx-auto max-w-[65ch]">
           <h2
-            className="text-2xl md:text-3xl text-primary text-center"
-            style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 600 }}
+            className="mb-8 text-left text-2xl text-primary md:text-[1.75rem]"
+            style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 600, lineHeight: 1.25 }}
           >
             {t('about.storyIntro')}
           </h2>
-          {about.storyParagraphs.map((paragraph, index) => (
-            <p
-              key={index}
-              className="text-lg text-gray-600 leading-relaxed"
-              style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 300 }}
-            >
-              {paragraph}
-            </p>
-          ))}
+          <div className="story-prose">
+            {about.storyParagraphs.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                ref={(node) => {
+                  lineRefs.current[index] = node;
+                }}
+                className="story-line"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -99,45 +144,36 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 lg:px-12 bg-white">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-3 px-6 py-3 bg-primary/10 rounded-full mb-6">
-              <Users size={24} className="text-primary" />
-              <span className="text-primary" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 500 }}>
-                {t('about.teamBadge')}
-              </span>
-            </div>
-            <h2
-              className="text-3xl md:text-4xl mb-6 text-primary"
-              style={{
-                fontFamily: 'Poppins, sans-serif',
-                fontWeight: 600,
-              }}
-            >
-              {t('about.teamTitle')}
-            </h2>
+      <section className="bg-white px-6 py-16 md:py-20 lg:px-12">
+        <div className="mx-auto max-w-[65ch]">
+          <h2
+            className="mb-3 text-left text-2xl text-primary md:text-[1.75rem]"
+            style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 600, lineHeight: 1.25 }}
+          >
+            {t('about.teamTitle')}
+          </h2>
+          <p
+            className="mb-8 text-base leading-relaxed text-gray-600"
+            style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 300 }}
+          >
+            {t('about.teamSubtitle')}
+          </p>
+          <blockquote className="border-l-2 border-primary/35 pl-5 md:pl-6">
             <p
-              className="text-xl text-gray-600 max-w-2xl mx-auto"
-              style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 300 }}
-            >
-              {t('about.teamSubtitle')}
-            </p>
-          </div>
-
-          <div className="bg-gradient-to-br from-primary to-primary/90 rounded-[32px] p-12 md:p-16 text-center">
-            <p
-              className="text-2xl md:text-3xl text-white mb-8"
-              style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 300 }}
+              className="text-base leading-relaxed text-gray-800 md:text-lg"
+              style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 400 }}
             >
               {t('about.teamQuote')}
             </p>
-            <p className="text-xl text-white/80" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 400 }}>
+            <p
+              className="mt-3 text-sm text-gray-500"
+              style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 400 }}
+            >
               {t('about.teamSign')}
             </p>
-          </div>
+          </blockquote>
         </div>
       </section>
-    </div>
+    </>
   );
 }

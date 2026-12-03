@@ -11,7 +11,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <SectionWave className="text-gray-50" />
+      <SectionWave className="text-mist" />
       <WhyCofandi />
       <HowItWorks />
       <MachineShowcase />
