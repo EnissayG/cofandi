@@ -136,7 +136,7 @@ export function MachinesPage() {
         <div className="max-w-[1200px] mx-auto">
           <div className="text-center mb-16">
             <h2
-              className="text-3xl md:text-4xl mb-6 text-primary"
+              className="text-3xl md:text-4xl text-primary"
               style={{
                 fontFamily: 'Poppins, sans-serif',
                 fontWeight: 600,
@@ -144,15 +144,9 @@ export function MachinesPage() {
             >
               {t('machinesPage.drinksTitle')}
             </h2>
-            <p
-              className="text-xl text-gray-600 max-w-2xl mx-auto"
-              style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 300 }}
-            >
-              {t('machinesPage.drinksSubtitle')}
-            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
             {mp.drinks.map((beverage) => (
               <div
                 key={beverage}
