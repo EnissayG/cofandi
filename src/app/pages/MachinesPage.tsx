@@ -4,7 +4,7 @@ import { SectionWave } from '../components/SectionWave';
 import { FloatingMachine } from '../components/FloatingMachine';
 import { asset } from '../utils/asset';
 import { useSettleOnView } from '../utils/useSettleOnView';
-import React, { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
 
 const featureIcons = [Coffee, CreditCard, Smartphone, Droplet, Zap, Shield] as const;
@@ -134,31 +134,29 @@ export function MachinesPage() {
 
       <section className="py-24 px-6 lg:px-12 bg-white">
         <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-16">
-            <h2
-              className="text-3xl md:text-4xl text-primary"
-              style={{
-                fontFamily: 'Poppins, sans-serif',
-                fontWeight: 600,
-              }}
-            >
-              {t('machinesPage.drinksTitle')}
-            </h2>
-          </div>
+          <h2
+            className="text-3xl md:text-4xl text-center mb-14 text-primary"
+            style={{
+              fontFamily: 'Poppins, sans-serif',
+              fontWeight: 600,
+            }}
+          >
+            {t('machinesPage.drinksTitle')}
+          </h2>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
-            {mp.drinks.map((beverage) => (
-              <div
-                key={beverage}
-                className="bg-gray-50 rounded-[20px] px-6 py-4 text-center hover:bg-primary/10 transition-colors cursor-pointer"
-              >
-                <p
-                  className="text-gray-700"
-                  style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 400 }}
-                >
-                  {beverage}
-                </p>
-              </div>
+          <div className="drink-menu">
+            {mp.drinks.map((category) => (
+              <section key={category.title} className="drink-group">
+                <h3>{category.title}</h3>
+                {category.products.length > 0 ? (
+                  <ul>
+                    {category.products.map((name) => (
+                      <li key={name}>{name}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {category.note ? <p className="drink-note">{category.note}</p> : null}
+              </section>
             ))}
           </div>
         </div>

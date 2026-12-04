@@ -12,11 +12,13 @@ export function AboutPage() {
     { title: t('about.v2t'), description: t('about.v2d') },
     { title: t('about.v3t'), description: t('about.v3d') },
   ];
+  const proseRef = useRef<HTMLDivElement | null>(null);
   const lineRefs = useRef<Array<HTMLParagraphElement | null>>([]);
 
   useEffect(() => {
+    const prose = proseRef.current;
     const nodes = lineRefs.current.filter((node): node is HTMLParagraphElement => node != null);
-    if (!nodes.length) return;
+    if (!prose || !nodes.length) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let frame = 0;
@@ -25,16 +27,30 @@ export function AboutPage() {
       frame = 0;
       const viewport = window.innerHeight;
       const readingLine = viewport * 0.45;
-      const reach = Math.max(viewport * 0.28, 180);
+      const reach = Math.max(viewport * 0.22, 150);
+      const column = prose.getBoundingClientRect();
+      const height = Math.max(column.height, 1);
+      // 0 at the top of the column, 1 at the bottom. Can sit outside while scrolling in.
+      const along = (readingLine - column.top) / height;
+      const light = Math.min(1, Math.max(0, along));
+      const slack = 0.2;
+      let presence = 1;
+      if (along < 0) presence = Math.max(0, 1 + along / slack);
+      else if (along > 1) presence = Math.max(0, 1 - (along - 1) / slack);
+
+      prose.style.setProperty('--light', `${(light * 100).toFixed(2)}%`);
+      prose.style.setProperty('--light-on', presence.toFixed(3));
 
       for (const node of nodes) {
         const rect = node.getBoundingClientRect();
         const center = rect.top + rect.height / 2;
         const distance = Math.abs(center - readingLine);
-        // 1 when centered on the reading line, 0 when outside the reach band.
         const focus = Math.min(1, Math.max(0, 1 - distance / reach));
         const eased = focus * focus * (3 - 2 * focus);
-        node.style.setProperty('--focus', eased.toFixed(4));
+        // Only the passage under the light leaves gray. Neighbors stay put.
+        const colorFocus = Math.min(1, Math.max(0, (eased - 0.45) / 0.55));
+        const colorEased = colorFocus * colorFocus * (3 - 2 * colorFocus);
+        node.style.setProperty('--focus', colorEased.toFixed(4));
       }
     };
 
@@ -49,6 +65,8 @@ export function AboutPage() {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      prose.style.removeProperty('--light');
+      prose.style.removeProperty('--light-on');
       for (const node of nodes) node.style.removeProperty('--focus');
     };
   }, [about.storyParagraphs]);
@@ -92,7 +110,7 @@ export function AboutPage() {
           >
             {t('about.storyIntro')}
           </h2>
-          <div className="story-prose">
+          <div className="story-prose" ref={proseRef}>
             {about.storyParagraphs.map((paragraph, index) => (
               <p
                 key={paragraph}

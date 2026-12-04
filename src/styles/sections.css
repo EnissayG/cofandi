@@ -475,8 +475,162 @@
   }
 }
 
-/* --focus (0–1) is written per frame from scroll position in AboutPage. */
+/*
+ * Drink menu on /machines. Every category is on the page, like a printed
+ * carte: a navy heading, then each drink on its own line. No tabs.
+ */
+.drink-menu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem 4.5rem;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.drink-group h3 {
+  margin: 0 0 0.85rem;
+  color: #2a3b8f;
+  font-family: Poppins, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.drink-group h3::after {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 1px;
+  margin-top: 0.55rem;
+  background: rgba(42, 59, 143, 0.4);
+}
+
+.drink-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drink-group li {
+  color: #1f2937;
+  font-family: Poppins, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.45;
+  padding: 0.34rem 0;
+}
+
+.drink-note {
+  margin: 0.65rem 0 0;
+  max-width: 28rem;
+  color: #4b5563;
+  font-family: Poppins, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.drink-group:not(:has(ul)) .drink-note {
+  margin-top: 0;
+  color: #374151;
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 768px) {
+  .drink-menu {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .drink-group li {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Hover stays inside the printed carte: no new controls, no size change. */
+.drink-group {
+  position: relative;
+}
+
+.drink-group::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -0.7rem -1rem;
+  border-radius: 1.15rem;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px transparent;
+  pointer-events: none;
+}
+
+.drink-group > * {
+  position: relative;
+  z-index: 1;
+}
+
+.drink-group li {
+  border-radius: 0.4rem;
+  margin-inline: -0.45rem;
+  padding-inline: 0.45rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .drink-group::before,
+  .drink-group h3,
+  .drink-group h3::after,
+  .drink-group li {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease,
+      width 180ms ease,
+      transform 180ms ease;
+  }
+
+  .drink-group:hover::before {
+    background: rgba(42, 59, 143, 0.04);
+    box-shadow: inset 0 0 0 1px rgba(42, 59, 143, 0.12);
+  }
+
+  .drink-group:hover h3 {
+    color: #1d2b6b;
+  }
+
+  .drink-group:hover h3::after {
+    width: 2.75rem;
+    background: rgba(42, 59, 143, 0.72);
+  }
+
+  .drink-group:hover li {
+    transform: translateX(3px);
+  }
+
+  .drink-group li:hover {
+    color: #2a3b8f;
+    background: rgba(42, 59, 143, 0.07);
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drink-group::before,
+  .drink-group h3,
+  .drink-group h3::after,
+  .drink-group li {
+    transition: none;
+  }
+
+  .drink-group:hover li,
+  .drink-group li:hover {
+    transform: none;
+  }
+}
+
+/* --light (0%–100%) and --light-on (0–1) are written from scroll in AboutPage. */
 .story-prose {
+  --light: 40%;
+  --light-on: 0;
+  position: relative;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   gap: 1.7rem;
@@ -484,6 +638,8 @@
 
 .story-line {
   --focus: 0;
+  position: relative;
+  z-index: 1;
   margin: 0;
   color: #4b5563;
   font-family: Poppins, sans-serif;
@@ -498,8 +654,30 @@
   }
 }
 
-/* Quiet reading cue: active paragraph eases toward navy; neighbors stay readable gray. */
+/* A cool band of light behind the words. It tracks the reading line. */
 @media (prefers-reduced-motion: no-preference) {
+  .story-prose::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -0.85rem;
+    right: -0.85rem;
+    top: -0.35rem;
+    bottom: -0.35rem;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgb(42 59 143 / 0.02) calc(var(--light) - 26%),
+      rgb(42 59 143 / 0.06) calc(var(--light) - 12%),
+      rgb(78 102 190 / 0.18) var(--light),
+      rgb(42 59 143 / 0.06) calc(var(--light) + 12%),
+      rgb(42 59 143 / 0.02) calc(var(--light) + 26%),
+      transparent 100%
+    );
+    opacity: var(--light-on);
+  }
+
   .story-line {
     color: color-mix(in srgb, #2a3b8f calc(var(--focus) * 100%), #4b5563);
   }

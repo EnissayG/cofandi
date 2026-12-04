@@ -1,5 +1,11 @@
 export type Locale = 'fr' | 'en';
 
+export type DrinkCategory = {
+  title: string;
+  products: string[];
+  note?: string;
+};
+
 export type Messages = typeof fr;
 
 export const fr = {
@@ -312,12 +318,27 @@ export const fr = {
     ],
     drinksTitle: 'Découvrez notre large sélection de boissons',
     drinks: [
-      'Classiques café – Espresso, Americano, Latte, Cappuccino et Mocha',
-      'Collection matcha – Matcha glacé et créations à base de matcha',
-      'Café glacé – Créations de café douces et rafraîchissantes',
-      'Rafraîchissements – Combinaisons de saveurs fruitées et rafraîchissantes',
-      'Boissons pétillantes – Boissons gazeuses rafraîchissantes',
-    ],
+      {
+        title: 'Classiques café',
+        products: ['Espresso', 'Americano', 'Latte', 'Cappuccino', 'Mocha'],
+      },
+      {
+        title: 'Collection matcha',
+        products: ['Matcha', 'Matcha glacé', 'Latte matcha', 'Chai', 'Chai glacé'],
+      },
+      {
+        title: 'Café glacé',
+        products: ['Espresso glacé', 'Americano glacé', 'Latte glacé', 'Cappuccino glacé', 'Mocha glacé'],
+      },
+      {
+        title: 'Rafraîchissements',
+        products: ['Limonade', 'Thé glacé', 'Infusion fruitée', 'Agrumes', 'Fruits rouges'],
+      },
+      {
+        title: 'Boissons pétillantes',
+        products: ['Eau pétillante', 'Limonade gazeuse', 'Citron pétillant', 'Orange pétillante', 'Pomme pétillante'],
+      },
+    ] as DrinkCategory[],
     altMachine: 'Machine Cofandi, vue complète',
     altInterface: "Détail de l'interface Cofandi",
     altCloseup: 'Café premium Cofandi',
@@ -717,12 +738,27 @@ export const en: Messages = {
     ],
     drinksTitle: 'Explore our wide selection of beverages',
     drinks: [
-      'Coffee Classics – Espresso, Americano, Latte, Cappuccino & Mocha',
-      'Matcha Collection – Iced Matcha & Matcha-based creations',
-      'Iced Coffee – Smooth, refreshing coffee creations',
-      'Refreshers – Fruity and refreshing flavour combinations',
-      'Sparkling Drinks – Refreshing carbonated beverages',
-    ],
+      {
+        title: 'Coffee Classics',
+        products: ['Espresso', 'Americano', 'Latte', 'Cappuccino', 'Mocha'],
+      },
+      {
+        title: 'Matcha Collection',
+        products: ['Matcha', 'Iced Matcha', 'Matcha Latte', 'Chai', 'Iced Chai'],
+      },
+      {
+        title: 'Iced Coffee',
+        products: ['Iced Espresso', 'Iced Americano', 'Iced Latte', 'Iced Cappuccino', 'Iced Mocha'],
+      },
+      {
+        title: 'Refreshers',
+        products: ['Lemonade', 'Iced Tea', 'Fruit Infusion', 'Citrus', 'Red Berries'],
+      },
+      {
+        title: 'Sparkling Drinks',
+        products: ['Sparkling Water', 'Sparkling Lemonade', 'Sparkling Lemon', 'Sparkling Orange', 'Sparkling Apple'],
+      },
+    ] as DrinkCategory[],
     altMachine: 'Cofandi machine, full view',
     altInterface: 'Cofandi interface detail',
     altCloseup: 'Premium Cofandi coffee',
