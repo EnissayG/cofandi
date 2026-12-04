@@ -9,11 +9,14 @@ export function LocationsPage() {
   const { locationsPage: lp } = messages;
   const locations = lp.locations;
 
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const campusLocations = locations.filter((location) => !('elsewhere' in location && location.elsewhere));
+  const otherLocations = locations.filter((location) => 'elsewhere' in location && location.elsewhere);
+
+  const [expandedName, setExpandedName] = useState<string | null>(null);
   const [expandAll, setExpandAll] = useState(false);
 
-  const toggleExpand = (index: number) => {
-    setExpandedIndex(expandedIndex === index ? null : index);
+  const toggleExpand = (name: string) => {
+    setExpandedName(expandedName === name ? null : name);
     setExpandAll(false);
   };
 
@@ -99,14 +102,16 @@ export function LocationsPage() {
           </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {locations.map((location, index) => (
+            {campusLocations.map((location) => {
+              const open = expandAll || expandedName === location.name;
+              return (
               <div
                 key={location.name}
                 className="bg-white rounded-[20px] overflow-hidden shadow-md hover:shadow-lg transition-all"
               >
                 <button
                   type="button"
-                  onClick={() => toggleExpand(index)}
+                  onClick={() => toggleExpand(location.name)}
                   className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                 >
                   <div className="flex items-center gap-4 flex-1">
@@ -118,14 +123,14 @@ export function LocationsPage() {
                   <ChevronDown
                     size={24}
                     className={`text-primary transition-transform duration-300 flex-shrink-0 ${
-                      expandedIndex === index ? 'rotate-180' : ''
+                      open ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
 
                 <div
                   className={`overflow-hidden transition-all duration-300 ${
-                    expandedIndex === index || expandAll ? 'max-h-96' : 'max-h-0'
+                    open ? 'max-h-96' : 'max-h-0'
                   }`}
                 >
                   <div className="px-6 pb-6 pt-2 space-y-4 border-t border-gray-100">
@@ -173,8 +178,95 @@ export function LocationsPage() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
+
+          {otherLocations.length > 0 ? (
+            <>
+              <h2 className="text-3xl md:text-4xl text-center mt-16 mb-8 font-semibold text-primary">
+                {t('locationsPage.sectionElsewhere')}
+              </h2>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {otherLocations.map((location) => {
+                  const open = expandAll || expandedName === location.name;
+                  return (
+                    <div
+                      key={location.name}
+                      className="bg-white rounded-[20px] overflow-hidden shadow-md hover:shadow-lg transition-all"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleExpand(location.name)}
+                        className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
+                      >
+                        <div className="flex items-center gap-4 flex-1">
+                          <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <MapPin size={24} className="text-primary" />
+                          </div>
+                          <h3 className="text-lg font-semibold text-primary">{location.name}</h3>
+                        </div>
+                        <ChevronDown
+                          size={24}
+                          className={`text-primary transition-transform duration-300 flex-shrink-0 ${
+                            open ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      <div
+                        className={`overflow-hidden transition-all duration-300 ${
+                          open ? 'max-h-96' : 'max-h-0'
+                        }`}
+                      >
+                        <div className="px-6 pb-6 pt-2 space-y-4 border-t border-gray-100">
+                          <div className="flex items-start gap-3">
+                            <MapPin size={18} className="text-primary mt-1 flex-shrink-0" />
+                            <div>
+                              <p
+                                className="text-sm text-gray-500 mb-1"
+                                style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 400 }}
+                              >
+                                {t('locationsPage.address')}
+                              </p>
+                              <p
+                                className="text-gray-700"
+                                style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 400 }}
+                              >
+                                {location.address}
+                              </p>
+                              <p
+                                className="text-gray-600 text-sm mt-1"
+                                style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 300 }}
+                              >
+                                {location.floor}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <Clock size={18} className="text-primary mt-1 flex-shrink-0" />
+                            <div>
+                              <p
+                                className="text-sm text-gray-500 mb-1"
+                                style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 400 }}
+                              >
+                                {t('locationsPage.hours')}
+                              </p>
+                              <p
+                                className="text-gray-700"
+                                style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 400 }}
+                              >
+                                {location.hours}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          ) : null}
 
           <div className="text-center">
             <button

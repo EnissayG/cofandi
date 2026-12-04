@@ -31,7 +31,8 @@ export const fr = {
     title: "L'expérience café premium, réinventée",
     subtitle:
       'Des boissons de qualité supérieure, disponibles en libre-service dans les espaces que vous fréquentez.',
-    campus: 'Disponible sur le campus Concordia',
+    campus: 'Présent sur le campus de Concordia',
+    elsewhere: 'Hôpital Maisonneuve-Rosemont, Polytechnique et Urgence',
     ctaFind: 'Trouver une machine',
     ctaMore: 'En savoir plus',
     alt1: 'Café Cofandi avec latte art',
@@ -86,7 +87,8 @@ export const fr = {
     photo3: 'Machine Cofandi installée dans un hall',
   },
   locations: {
-    badge: 'Présent sur le campus',
+    badge: 'Présent sur le campus de Concordia',
+    elsewhere: 'Hôpital Maisonneuve-Rosemont, Polytechnique et Urgence',
     title: "D'autres emplacements à venir",
     subtitle:
       'De nouveaux emplacements de machines seront bientôt ajoutés pour encore plus de commodité.',
@@ -193,6 +195,7 @@ export const fr = {
     stat2: 'Boissons vendues par mois',
     stat3: 'Taux de satisfaction',
     sectionTitle: 'Campus Concordia',
+    sectionElsewhere: 'Hôpital Maisonneuve-Rosemont, Polytechnique et Urgence',
     sectionHint: 'Cliquez sur un emplacement pour voir plus de détails',
     address: 'Adresse',
     hours: "Heures d'ouverture",
@@ -260,10 +263,11 @@ export const fr = {
         floor: "À proximité de l'entrée principale",
       },
       {
-        name: 'Hôpital Maisonneuve',
+        name: 'Hôpital Maisonneuve-Rosemont',
         address: "5415 Boulevard de l'Assomption, Montréal",
         hours: "Selon les heures de l'hôpital",
         floor: 'Hall principal',
+        elsewhere: true,
       },
     ],
   },
@@ -394,9 +398,9 @@ export const fr = {
           'Technologie et design premium : extraction barista, écran tactile HD, paiement sans contact Nayax, maintenance incluse. Demandez une démo.',
       },
       locations: {
-        title: 'Emplacements | Cofandi, campus Concordia',
+        title: 'Emplacements | Cofandi',
         description:
-          'Plus de 10 emplacements de machines Cofandi sur le campus Concordia à Montréal. Horaires et adresses par bâtiment.',
+          'Machines Cofandi sur le campus de Concordia, à l’Hôpital Maisonneuve-Rosemont, à Polytechnique et à Urgence.',
       },
       contact: {
         title: 'Contact | Cofandi',
@@ -436,7 +440,8 @@ export const en: Messages = {
     title: 'Premium coffee experience, reimagined',
     subtitle:
       'Superior-quality drinks, self-service in the spaces you use every day.',
-    campus: 'Available on Concordia campus',
+    campus: 'Present on the Concordia campus',
+    elsewhere: 'Maisonneuve-Rosemont Hospital, Polytechnique and Urgence',
     ctaFind: 'Find a machine',
     ctaMore: 'Learn more',
     alt1: 'Cofandi coffee with latte art',
@@ -491,7 +496,8 @@ export const en: Messages = {
     photo3: 'Cofandi machine installed in a hallway',
   },
   locations: {
-    badge: 'On campus',
+    badge: 'Present on the Concordia campus',
+    elsewhere: 'Maisonneuve-Rosemont Hospital, Polytechnique and Urgence',
     title: 'More locations coming soon',
     subtitle:
       'New machine locations will be added soon for even more convenience.',
@@ -596,6 +602,7 @@ export const en: Messages = {
     stat2: 'Drinks sold per month',
     stat3: 'Satisfaction rate',
     sectionTitle: 'Concordia campus',
+    sectionElsewhere: 'Maisonneuve-Rosemont Hospital, Polytechnique and Urgence',
     sectionHint: 'Click a location for more details',
     address: 'Address',
     hours: 'Opening hours',
@@ -663,10 +670,11 @@ export const en: Messages = {
         floor: 'Near the main entrance',
       },
       {
-        name: 'Hôpital Maisonneuve',
+        name: 'Maisonneuve-Rosemont Hospital',
         address: "5415 Boulevard de l'Assomption, Montréal",
         hours: 'According to hospital hours',
         floor: 'Main hall',
+        elsewhere: true,
       },
     ],
   },
@@ -795,9 +803,9 @@ export const en: Messages = {
           'Premium tech and design: barista extraction, HD touchscreen, Nayax contactless payment, maintenance included. Request a demo.',
       },
       locations: {
-        title: 'Locations | Cofandi, Concordia campus',
+        title: 'Locations | Cofandi',
         description:
-          '10+ Cofandi machine locations on Concordia campus in Montreal. Hours and addresses by building.',
+          'Cofandi machines on the Concordia campus, at Maisonneuve-Rosemont Hospital, Polytechnique and Urgence.',
       },
       contact: {
         title: 'Contact | Cofandi',

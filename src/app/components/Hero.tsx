@@ -47,9 +47,15 @@ export function Hero() {
               </p>
             </div>
 
-            <div className="flex w-fit items-center gap-3 rounded-full border border-primary/10 bg-white/80 px-6 py-3 text-gray-700 shadow-sm backdrop-blur-sm">
-              <MapPin size={20} className="text-primary" />
-              <span className="font-normal">{t('hero.campus')}</span>
+            <div className="flex flex-col items-start gap-3">
+              <div className="flex w-fit max-w-full items-center gap-3 rounded-full border border-primary/10 bg-white/80 px-6 py-3 text-gray-700 shadow-sm backdrop-blur-sm">
+                <MapPin size={20} className="shrink-0 text-primary" />
+                <span className="text-left font-normal">{t('hero.campus')}</span>
+              </div>
+              <div className="flex w-fit max-w-full items-center gap-3 rounded-full border border-primary/10 bg-white/80 px-6 py-3 text-gray-700 shadow-sm backdrop-blur-sm">
+                <MapPin size={20} className="shrink-0 text-primary" />
+                <span className="text-left font-normal">{t('hero.elsewhere')}</span>
+              </div>
             </div>
 
             <div className="flex flex-col gap-4 pt-2 sm:flex-row">

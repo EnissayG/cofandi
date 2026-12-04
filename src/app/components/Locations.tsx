@@ -13,7 +13,6 @@ const locationNames = [
   'Henry F. Hall Building',
   'John Molson Building',
   'Hall West Building',
-  'Hôpital Maisonneuve',
 ];
 
 export function Locations() {
@@ -23,9 +22,15 @@ export function Locations() {
     <section id="emplacements" className="bg-mist px-6 py-24 md:py-32 lg:px-12">
       <div className="mx-auto max-w-[1440px]">
         <Reveal className="mx-auto mb-16 max-w-3xl text-center md:mb-20">
-          <div className="inline-flex items-center gap-2 bg-primary/10 rounded-full px-6 py-3 mb-6">
-            <MapPin size={20} className="text-primary" />
-            <span className="text-primary font-normal">{t('locations.badge')}</span>
+          <div className="mb-6 flex flex-col items-center gap-3">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full bg-primary/10 px-6 py-3">
+              <MapPin size={20} className="shrink-0 text-primary" />
+              <span className="text-left font-normal text-primary">{t('locations.badge')}</span>
+            </div>
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full bg-primary/10 px-6 py-3">
+              <MapPin size={20} className="shrink-0 text-primary" />
+              <span className="text-left font-normal text-primary">{t('locations.elsewhere')}</span>
+            </div>
           </div>
           <h2 className="text-balance text-3xl md:text-4xl lg:text-5xl font-semibold text-primary mb-6 leading-tight">
             {t('locations.title')}
