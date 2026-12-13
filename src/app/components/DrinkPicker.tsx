@@ -68,7 +68,7 @@ export function DrinkPicker() {
           className="drink-picker-panel"
         >
           <h3 className="drink-picker-label">{selected.title}</h3>
-          <ul className="drink-picker-drinks">
+          <ul className="drink-picker-drinks" key={selected.title}>
             {selected.products.map((name) => (
               <li key={name}>{name}</li>
             ))}
