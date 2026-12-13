@@ -38,7 +38,7 @@ export const fr = {
     subtitle:
       'Des boissons de qualité supérieure, disponibles en libre-service dans les espaces que vous fréquentez.',
     campus: 'Présent sur le campus de Concordia',
-    elsewhere: 'Hôpital Maisonneuve-Rosemont, Polytechnique et Urgence',
+    elsewhere: 'Polyclinique Hôpital Maisonneuve-Rosemont',
     ctaFind: 'Trouver une machine',
     ctaMore: 'En savoir plus',
     alt1: 'Café Cofandi avec latte art',
@@ -94,7 +94,7 @@ export const fr = {
   },
   locations: {
     badge: 'Présent sur le campus de Concordia',
-    elsewhere: 'Hôpital Maisonneuve-Rosemont, Polytechnique et Urgence',
+    elsewhere: 'Polyclinique Hôpital Maisonneuve-Rosemont',
     title: "D'autres emplacements à venir",
     subtitle:
       'De nouveaux emplacements de machines seront bientôt ajoutés pour encore plus de commodité.',
@@ -201,7 +201,7 @@ export const fr = {
     stat2: 'Boissons vendues par mois',
     stat3: 'Taux de satisfaction',
     sectionTitle: 'Campus Concordia',
-    sectionElsewhere: 'Hôpital Maisonneuve-Rosemont, Polytechnique et Urgence',
+    sectionElsewhere: 'Polyclinique Hôpital Maisonneuve-Rosemont',
     sectionHint: 'Cliquez sur un emplacement pour voir plus de détails',
     address: 'Adresse',
     hours: "Heures d'ouverture",
@@ -404,27 +404,27 @@ export const fr = {
   seo: {
     pages: {
       home: {
-        title: 'Cofandi : café premium en libre-service | Montréal',
+        title: 'COFANDI SERVICE',
         description:
           'Machines à café premium en libre-service : qualité barista, paiement sans contact, campus Concordia. Installation pour universités, bureaux et hôtels au Québec.',
       },
       about: {
-        title: 'Notre histoire | Cofandi',
+        title: 'COFANDI SERVICE',
         description:
           "Cofandi est née d'une initiative étudiante : rendre le café de qualité accessible à tous, sans files d'attente. Découvrez notre vision et nos valeurs.",
       },
       machines: {
-        title: 'Nos machines à café | Cofandi',
+        title: 'COFANDI SERVICE',
         description:
           'Technologie et design premium : extraction barista, écran tactile HD, paiement sans contact Nayax, maintenance incluse. Demandez une démo.',
       },
       locations: {
-        title: 'Emplacements | Cofandi',
+        title: 'COFANDI SERVICE',
         description:
-          'Machines Cofandi sur le campus de Concordia, à l’Hôpital Maisonneuve-Rosemont, à Polytechnique et à Urgence.',
+          'Machines Cofandi sur le campus de Concordia et à la Polyclinique Hôpital Maisonneuve-Rosemont.',
       },
       contact: {
-        title: 'Contact | Cofandi',
+        title: 'COFANDI SERVICE',
         description:
           'Contactez Cofandi pour une installation, une démo ou un devis. Montréal, Québec : email, téléphone et formulaire.',
       },
@@ -462,7 +462,7 @@ export const en: Messages = {
     subtitle:
       'Superior-quality drinks, self-service in the spaces you use every day.',
     campus: 'Present on the Concordia campus',
-    elsewhere: 'Maisonneuve-Rosemont Hospital, Polytechnique and Urgence',
+    elsewhere: 'Maisonneuve-Rosemont Hospital Polyclinic',
     ctaFind: 'Find a machine',
     ctaMore: 'Learn more',
     alt1: 'Cofandi coffee with latte art',
@@ -518,7 +518,7 @@ export const en: Messages = {
   },
   locations: {
     badge: 'Present on the Concordia campus',
-    elsewhere: 'Maisonneuve-Rosemont Hospital, Polytechnique and Urgence',
+    elsewhere: 'Maisonneuve-Rosemont Hospital Polyclinic',
     title: 'More locations coming soon',
     subtitle:
       'New machine locations will be added soon for even more convenience.',
@@ -623,7 +623,7 @@ export const en: Messages = {
     stat2: 'Drinks sold per month',
     stat3: 'Satisfaction rate',
     sectionTitle: 'Concordia campus',
-    sectionElsewhere: 'Maisonneuve-Rosemont Hospital, Polytechnique and Urgence',
+    sectionElsewhere: 'Maisonneuve-Rosemont Hospital Polyclinic',
     sectionHint: 'Click a location for more details',
     address: 'Address',
     hours: 'Opening hours',
@@ -824,27 +824,27 @@ export const en: Messages = {
   seo: {
     pages: {
       home: {
-        title: 'Cofandi: premium self-service coffee | Montreal',
+        title: 'COFANDI SERVICE',
         description:
           'Premium self-service coffee machines: barista-quality drinks, contactless payment, Concordia campus. Installations for universities, offices and hotels in Quebec.',
       },
       about: {
-        title: 'Our story | Cofandi',
+        title: 'COFANDI SERVICE',
         description:
           'Cofandi started as a student-led initiative to make quality coffee accessible without the wait. Learn about our vision and values.',
       },
       machines: {
-        title: 'Our coffee machines | Cofandi',
+        title: 'COFANDI SERVICE',
         description:
           'Premium tech and design: barista extraction, HD touchscreen, Nayax contactless payment, maintenance included. Request a demo.',
       },
       locations: {
-        title: 'Locations | Cofandi',
+        title: 'COFANDI SERVICE',
         description:
-          'Cofandi machines on the Concordia campus, at Maisonneuve-Rosemont Hospital, Polytechnique and Urgence.',
+          'Cofandi machines on the Concordia campus and at the Maisonneuve-Rosemont Hospital Polyclinic.',
       },
       contact: {
-        title: 'Contact | Cofandi',
+        title: 'COFANDI SERVICE',
         description:
           'Contact Cofandi for installation, a demo or a quote. Montreal, Quebec: email, phone and form.',
       },

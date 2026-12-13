@@ -6,6 +6,7 @@ import { asset } from '../utils/asset';
 import { useSettleOnView } from '../utils/useSettleOnView';
 import { useState, type CSSProperties } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
+import { DrinkPicker } from '../components/DrinkPicker';
 
 const featureIcons = [Coffee, CreditCard, Smartphone, Droplet, Zap, Shield] as const;
 const touchPhoto = asset('machine-touch.webp');
@@ -132,10 +133,10 @@ export function MachinesPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 lg:px-12 bg-white">
+      <section className="drinks-section py-24 px-6 lg:px-12 bg-white">
         <div className="max-w-[1200px] mx-auto">
           <h2
-            className="text-3xl md:text-4xl text-center mb-14 text-primary"
+            className="text-3xl md:text-4xl text-center mb-10 text-primary md:mb-14"
             style={{
               fontFamily: 'Poppins, sans-serif',
               fontWeight: 600,
@@ -143,22 +144,7 @@ export function MachinesPage() {
           >
             {t('machinesPage.drinksTitle')}
           </h2>
-
-          <div className="drink-menu">
-            {mp.drinks.map((category) => (
-              <section key={category.title} className="drink-group">
-                <h3>{category.title}</h3>
-                {category.products.length > 0 ? (
-                  <ul>
-                    {category.products.map((name) => (
-                      <li key={name}>{name}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                {category.note ? <p className="drink-note">{category.note}</p> : null}
-              </section>
-            ))}
-          </div>
+          <DrinkPicker />
         </div>
       </section>
 

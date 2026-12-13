@@ -1,6 +1,6 @@
 # Cofandi
 
-Site vitrine pour Cofandi : expérience café premium en libre-service, sur le campus de Concordia et à l’Hôpital Maisonneuve-Rosemont, à Polytechnique et à Urgence.
+Site vitrine pour Cofandi : expérience café premium en libre-service, sur le campus de Concordia et à la Polyclinique Hôpital Maisonneuve-Rosemont.
 
 ## Stack
 
