@@ -29,7 +29,11 @@ export function Locations() {
             </div>
             <div className="inline-flex max-w-full items-center gap-2 rounded-full bg-primary/10 px-6 py-3">
               <MapPin size={20} className="shrink-0 text-primary" />
-              <span className="text-left font-normal text-primary">{t('locations.elsewhere')}</span>
+              <span className="text-left font-normal text-primary">{t('locations.polyclinic')}</span>
+            </div>
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full bg-primary/10 px-6 py-3">
+              <MapPin size={20} className="shrink-0 text-primary" />
+              <span className="text-left font-normal text-primary">{t('locations.emergency')}</span>
             </div>
           </div>
           <h2 className="text-balance text-3xl md:text-4xl lg:text-5xl font-semibold text-primary mb-6 leading-tight">

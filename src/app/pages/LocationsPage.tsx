@@ -183,11 +183,7 @@ export function LocationsPage() {
           </div>
 
           {otherLocations.length > 0 ? (
-            <>
-              <h2 className="text-3xl md:text-4xl text-center mt-16 mb-8 font-semibold text-primary">
-                {t('locationsPage.sectionElsewhere')}
-              </h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-16">
                 {otherLocations.map((location) => {
                   const open = expandAll || expandedName === location.name;
                   return (
@@ -265,7 +261,6 @@ export function LocationsPage() {
                   );
                 })}
               </div>
-            </>
           ) : null}
 
           <div className="text-center">

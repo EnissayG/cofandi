@@ -54,7 +54,11 @@ export function Hero() {
               </div>
               <div className="flex w-fit max-w-full items-center gap-3 rounded-full border border-primary/10 bg-white/80 px-6 py-3 text-gray-700 shadow-sm backdrop-blur-sm">
                 <MapPin size={20} className="shrink-0 text-primary" />
-                <span className="text-left font-normal">{t('hero.elsewhere')}</span>
+                <span className="text-left font-normal">{t('hero.polyclinic')}</span>
+              </div>
+              <div className="flex w-fit max-w-full items-center gap-3 rounded-full border border-primary/10 bg-white/80 px-6 py-3 text-gray-700 shadow-sm backdrop-blur-sm">
+                <MapPin size={20} className="shrink-0 text-primary" />
+                <span className="text-left font-normal">{t('hero.emergency')}</span>
               </div>
             </div>
 
