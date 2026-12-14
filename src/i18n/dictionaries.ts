@@ -332,7 +332,7 @@ export const fr = {
       },
       {
         title: 'Collection matcha',
-        products: ['Matcha', 'Matcha glacé', 'Latte matcha', 'Chai', 'Chai glacé'],
+        products: ['Matcha', 'Matcha glacé', 'Latte matcha'],
       },
       {
         title: 'Café glacé',
@@ -369,7 +369,7 @@ export const fr = {
           'Café allongé',
           'Latte, cappuccino, mocha',
           'Vanille française',
-          'Matcha et chai (sur machines compatibles)',
+          'Matcha (sur machines compatibles)',
           'Options chaudes et froides selon le modèle',
         ],
       },
@@ -760,7 +760,7 @@ export const en: Messages = {
       },
       {
         title: 'Matcha Collection',
-        products: ['Matcha', 'Iced Matcha', 'Matcha Latte', 'Chai', 'Iced Chai'],
+        products: ['Matcha', 'Iced matcha', 'Matcha latte'],
       },
       {
         title: 'Iced Coffee',
@@ -797,7 +797,7 @@ export const en: Messages = {
           'Americano / long black',
           'Latte, cappuccino, mocha',
           'French vanilla',
-          'Matcha and chai (on compatible models)',
+          'Matcha (on compatible models)',
           'Hot and cold options depending on the model',
         ],
       },

@@ -719,6 +719,10 @@
     gap: 1.25rem;
   }
 
+  .drink-picker-drinks:has(> li:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .drink-picker-drinks li:last-child:nth-child(odd) {
     grid-column: auto;
   }
