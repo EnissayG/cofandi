@@ -3,11 +3,11 @@ import { asset } from '../utils/asset';
 import { useI18n } from '../../i18n/I18nProvider';
 
 const photos = [
-  'drinks/classiques.jpg',
-  'drinks/matcha.jpg',
-  'drinks/cafe-glace.jpg',
-  'drinks/rafraichissements.jpg',
-  'drinks/petillantes.jpg',
+  'drinks/classiques.png',
+  'drinks/matcha.png',
+  'drinks/cafe-glace.png',
+  'drinks/rafraichissements.png',
+  'drinks/petillantes.png',
 ] as const;
 
 export function DrinkPicker() {
@@ -52,7 +52,7 @@ export function DrinkPicker() {
               onKeyDown={(event) => move(event, i)}
             >
               <span className="drink-picker-photo">
-                <img src={asset(photos[i])} alt="" width={720} height={900} decoding="async" />
+                <img src={asset(photos[i])} alt="" width={900} height={1125} decoding="async" />
               </span>
               <span className="drink-picker-name">{category.title}</span>
             </button>
